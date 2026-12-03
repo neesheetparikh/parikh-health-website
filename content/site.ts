@@ -204,7 +204,7 @@ export const TEAM: TeamMember[] = [
 export const SUPPORT_STAFF = [
   { name: "Gabriela Montiel", title: "Office Manager" },
   { name: "Ami Desai", title: "Medical Assistant & Phlebotomist" },
-  { name: "Aarushi Kumar", title: "Front Desk", image: "/team/aarushi-kumar.jpg" },
+  { name: "Aarushi Kumar", title: "Medical Assistant", image: "/team/aarushi-kumar.jpg" },
   { name: "Carina F.", title: "Front Desk", image: "/team/carina-franquez.jpg" },
   { name: "Vivi Le", title: "PT Aide", image: "/team/vivi-le.jpg" },
   { name: "Trevor", title: "PT Aide" },
