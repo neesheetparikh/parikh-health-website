@@ -4,9 +4,10 @@ import { ChevronRight } from "lucide-react";
 import { SERVICES } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Primary Care, Sports Medicine & PT Services in Sunnyvale, CA",
   description:
     "ParikhHealth offers primary care, sports medicine, physical therapy, concierge medicine, aesthetic services, corporate health, osteopathic manipulative therapy, and in-home medical services in Sunnyvale, CA.",
+  alternates: { canonical: "https://www.parikhhealth.com/services" },
 };
 
 export default function ServicesPage() {

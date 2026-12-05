@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -19,13 +20,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const provider = TEAM.find((m) => m.id === id);
   if (!provider) return {};
   return {
-    title: `${provider.name}, ${provider.credentials} | ParikhHealth`,
+    title: `${provider.name}, ${provider.credentials} — ${provider.specialties[0]} in Sunnyvale, CA`,
     description: provider.bio,
     alternates: { canonical: `${SITE.url}/providers/${provider.id}` },
     openGraph: {
       title: `${provider.name}, ${provider.credentials} | ParikhHealth`,
       description: provider.bio,
-      images: provider.image ? [{ url: provider.image }] : [],
+      url: `${SITE.url}/providers/${provider.id}`,
+      images: provider.image ? [{ url: provider.image }] : [DEFAULT_OG_IMAGE],
     },
   };
 }

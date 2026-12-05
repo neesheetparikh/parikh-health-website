@@ -1,18 +1,46 @@
 import type { Metadata } from "next";
+import { pageMeta, servicePageSchema, type Faq } from "@/lib/seo";
 import Link from "next/link";
 import { SITE } from "@/content/site";
 import RevealObserver from "@/components/effects/RevealObserver";
 import styles from "./physical-therapy.module.css";
 
-export const metadata: Metadata = {
-  title: "Physical Therapy | ParikhHealth",
-  description:
-    "In-house physical therapy in Sunnyvale, CA — orthopedic and sports injury rehab, post-operative recovery, and pelvic floor physical therapy with Sonia Sharma, PT, Miral Patel, PT, Harshit Bhatwala, PT, and Vaishali Parab, PTA.",
-};
+const PAGE_PATH = "/services/physical-therapy";
+const PAGE_DESC =
+  "In-house physical therapy in Sunnyvale, CA \u2014 orthopedic and sports injury rehab, post-operative recovery, and pelvic floor physical therapy with Sonia Sharma, PT, Miral Patel, PT, Harshit Bhatwala, PT, and Vaishali Parab, PTA.";
+
+export const metadata: Metadata = pageMeta(PAGE_PATH, "Physical Therapy & Pelvic Floor PT in Sunnyvale, CA", PAGE_DESC);
+
+// Same questions and answers as the FAQ section below — keep them in sync.
+const FAQS: Faq[] = [
+  {
+    "q": "Do I need a physician referral to start physical therapy?",
+    "a": "Not always — many insurance plans allow direct access to physical therapy. If your plan requires a referral, your physician is in the same practice, so it's a same-building conversation rather than a separate appointment somewhere else."
+  },
+  {
+    "q": "Is pelvic floor physical therapy only for women?",
+    "a": "No. Pelvic floor dysfunction affects men and women, and can involve pain, incontinence, or recovery after pelvic or abdominal surgery. Sonia Sharma, PT treats patients across all of these situations."
+  },
+  {
+    "q": "How soon after surgery can I start physical therapy?",
+    "a": "It depends on the procedure and your surgeon's protocol — some post-operative plans begin within days, others after a period of rest. Your PT plan will follow your surgeon's specific guidance."
+  },
+  {
+    "q": "Does insurance cover physical therapy here?",
+    "a": "Most plans include a physical therapy benefit, though specifics vary by plan and diagnosis. Reach out and we'll confirm your coverage before your first visit."
+  },
+  {
+    "q": "Can I be treated for a sports injury and get return-to-play clearance here?",
+    "a": "Yes — physical therapy works directly with our sports medicine team on rehabilitation and return-to-play timelines, from the first evaluation through clearance."
+  }
+];
+
+const jsonLd = servicePageSchema({ path: PAGE_PATH, name: "Physical Therapy", description: PAGE_DESC, specialty: "Physiotherapy", faqs: FAQS });
 
 export default function PhysicalTherapyPage() {
   return (
     <div className={styles.physicalTherapy}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <RevealObserver />
 
       {/* HERO */}

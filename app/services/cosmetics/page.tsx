@@ -1,17 +1,41 @@
 import type { Metadata } from "next";
+import { pageMeta, servicePageSchema, type Faq } from "@/lib/seo";
 import { SITE } from "@/content/site";
 import RevealObserver from "@/components/effects/RevealObserver";
 import styles from "./aesthetic.module.css";
 
-export const metadata: Metadata = {
-  title: "Aesthetic Services | ParikhHealth",
-  description:
-    "Medical-grade aesthetics delivered by physicians, not med-spa guesswork. Botox and neuromodulators, SkinPen microneedling, and PRP hair restoration led by Kinnari Shah, PA-C, Director of Aesthetic Services, at ParikhHealth in Sunnyvale, CA.",
-};
+const PAGE_PATH = "/services/cosmetics";
+const PAGE_DESC =
+  "Medical-grade aesthetics delivered by physicians, not med-spa guesswork. Botox and neuromodulators, SkinPen microneedling, and PRP hair restoration led by Kinnari Shah, PA-C, Director of Aesthetic Services, at ParikhHealth in Sunnyvale, CA.";
+
+export const metadata: Metadata = pageMeta(PAGE_PATH, "Botox, Microneedling & PRP Aesthetics in Sunnyvale, CA", PAGE_DESC);
+
+// Same questions and answers as the FAQ section below — keep them in sync.
+const FAQS: Faq[] = [
+  {
+    "q": "Do I need to be an existing ParikhHealth patient?",
+    "a": "No. Aesthetic services are open to new and existing patients — a consultation is the first step either way."
+  },
+  {
+    "q": "What's the difference between microneedling and microneedling with PRP?",
+    "a": "Standard SkinPen microneedling stimulates collagen through controlled micro-injury. Adding PRP (platelet-rich plasma) made from your own blood layers in growth factors that can enhance texture, tone, and healing."
+  },
+  {
+    "q": "How does PRP hair restoration work?",
+    "a": "We draw a small blood sample, concentrate the platelet-rich plasma, and inject it into the scalp to stimulate thinning follicles. Most patients follow a monthly induction series, then quarterly maintenance."
+  },
+  {
+    "q": "Is Botox safe if I'm new to it?",
+    "a": "Yes — treatment starts with a consultation to assess candidacy, discuss goals, and plan dosing conservatively, especially for first-time patients."
+  }
+];
+
+const jsonLd = servicePageSchema({ path: PAGE_PATH, name: "Aesthetic Services", description: PAGE_DESC, specialty: "Dermatologic", faqs: FAQS });
 
 export default function AestheticServicesPage() {
   return (
     <div className={styles.aesthetic}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <RevealObserver />
 
       {/* HERO */}

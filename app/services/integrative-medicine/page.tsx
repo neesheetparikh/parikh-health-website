@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
+import { pageMeta, servicePageSchema, type Faq } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2, ArrowRight, ArrowLeft, Phone, Leaf, Bone, Users } from "lucide-react";
 import { SITE, SERVICES, TEAM } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Integrative Medicine | ParikhHealth Sunnyvale CA",
-  description:
-    "Integrative medicine in Sunnyvale, CA — Mansi Parikh, DPT, AP and Dr. Neesheet Parikh, DO combine Ayurvedic principles, personalized nutrition, and osteopathic manipulative treatment for whole-person care. Concierge Medicine members get a fully collaborative Ayurveda + Western treatment plan.",
-};
+const PAGE_PATH = "/services/integrative-medicine";
+const PAGE_DESC =
+  "Integrative medicine in Sunnyvale, CA \u2014 Mansi Parikh, DPT, AP and Dr. Neesheet Parikh, DO combine Ayurvedic principles, personalized nutrition, and osteopathic manipulative treatment for whole-person care. Concierge Medicine members get a fully collaborative Ayurveda + Western treatment plan.";
+
+export const metadata: Metadata = pageMeta(PAGE_PATH, "Integrative & Ayurvedic Medicine in Sunnyvale, CA", PAGE_DESC);
+
+// Same questions and answers as the FAQ section below — keep them in sync.
+const FAQS: Faq[] = [];
+
+const jsonLd = servicePageSchema({ path: PAGE_PATH, name: "Integrative Medicine", description: PAGE_DESC, faqs: FAQS });
 
 const PROVIDER_ROLES: Record<string, { icon: typeof Leaf; role: string; blurb: string }> = {
   "mansi-parikh": {
@@ -40,6 +46,7 @@ export default function IntegrativeMedicinePage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* Header */}
       <section
         className="pt-36 pb-20"

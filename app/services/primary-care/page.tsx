@@ -1,15 +1,42 @@
 import type { Metadata } from "next";
+import { pageMeta, servicePageSchema, type Faq } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { SITE, TEAM } from "@/content/site";
 import RevealObserver from "@/components/effects/RevealObserver";
 import styles from "./primary-care.module.css";
 
-export const metadata: Metadata = {
-  title: "Primary Care | ParikhHealth Sunnyvale CA",
-  description:
-    "Primary care in Sunnyvale, CA from Dr. Neesheet Parikh, DO, Dr. Robert Oh, MD, and Kinnari Shah, PA-C — sick visits, chronic disease management, annual exams, and sports medicine-level care for injuries, all under one roof.",
-};
+const PAGE_PATH = "/services/primary-care";
+const PAGE_DESC =
+  "Primary care in Sunnyvale, CA from Dr. Neesheet Parikh, DO, Dr. Robert Oh, MD, and Kinnari Shah, PA-C \u2014 sick visits, chronic disease management, annual exams, and sports medicine-level care for injuries, all under one roof.";
+
+export const metadata: Metadata = pageMeta(PAGE_PATH, "Primary Care Doctor in Sunnyvale, CA", PAGE_DESC);
+
+// Same questions and answers as the FAQ section below — keep them in sync.
+const FAQS: Faq[] = [
+  {
+    "q": "Do you take my insurance?",
+    "a": "We work with a range of insurance plans. Reach out and we'll confirm your coverage before your first visit."
+  },
+  {
+    "q": "Can I get a same-day or next-day sick visit?",
+    "a": "Yes — contact us for current same-day and next-day availability."
+  },
+  {
+    "q": "Do you manage chronic conditions long-term, or just handle one-off visits?",
+    "a": "Long-term. Conditions like diabetes, hypertension, and high cholesterol are tracked and adjusted over time, not treated as a single appointment."
+  },
+  {
+    "q": "What if my injury needs physical therapy?",
+    "a": "It's handled in-house, by the same team, without a separate referral to a different practice."
+  },
+  {
+    "q": "Is this the same as ParikhHealth's Concierge Medicine membership?",
+    "a": "No — this is standard primary care, billed through insurance like any primary care visit. Concierge membership is a separate, optional tier with extended visits and direct physician access. Learn more about Concierge Medicine."
+  }
+];
+
+const jsonLd = servicePageSchema({ path: PAGE_PATH, name: "Primary Care", description: PAGE_DESC, specialty: "PrimaryCare", faqs: FAQS });
 
 const drParikh = TEAM.find((m) => m.id === "neesheet-parikh")!;
 const drOh = TEAM.find((m) => m.id === "robert-oh")!;
@@ -18,6 +45,7 @@ const kinnari = TEAM.find((m) => m.id === "kinnari-shah")!;
 export default function PrimaryCarePage() {
   return (
     <div className={styles.primaryCare}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <RevealObserver />
 
       {/* HERO */}

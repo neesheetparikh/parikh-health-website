@@ -6,7 +6,7 @@ import RevealObserver from "@/components/effects/RevealObserver";
 import styles from "./providers.module.css";
 
 export const metadata: Metadata = {
-  title: "Our Team | ParikhHealth",
+  title: "Our Doctors, PA & Physical Therapists in Sunnyvale, CA",
   description:
     "Meet the full ParikhHealth team — physicians, physician assistants, physical therapists, integrative & Ayurvedic medicine practitioners, and support staff dedicated to exceptional care in Sunnyvale, CA.",
   alternates: { canonical: `${SITE.url}/providers` },
