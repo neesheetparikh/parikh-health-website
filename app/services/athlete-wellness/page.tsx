@@ -1,19 +1,46 @@
 import type { Metadata } from "next";
+import { pageMeta, servicePageSchema, type Faq } from "@/lib/seo";
 import Link from "next/link";
 import { SITE } from "@/content/site";
 import RevealObserver from "@/components/effects/RevealObserver";
 import styles from "./athlete-wellness.module.css";
 
-export const metadata: Metadata = {
-  title: "PitchFit | Elite Cricket Athlete Care by ParikhHealth",
-  description:
-    "PitchFit is ParikhHealth's membership-based athlete care program, led by Dr. Neesheet Parikh, DO — Head Team Physician for USA Cricket. Direct physician access, sports physicals, EKG & concussion screening, and injury management for competitive cricket athletes.",
-  alternates: { canonical: `${SITE.url}/services/athlete-wellness` },
-};
+const PAGE_PATH = "/services/athlete-wellness";
+const PAGE_DESC =
+  "PitchFit is ParikhHealth's membership-based athlete care program, led by Dr. Neesheet Parikh, DO \u2014 Head Team Physician for USA Cricket. Direct physician access, sports physicals, EKG & concussion screening, and injury management for competitive cricket athletes.";
+
+export const metadata: Metadata = pageMeta(PAGE_PATH, { absolute: "PitchFit | Elite Cricket Athlete Care by ParikhHealth" }, PAGE_DESC);
+
+// Same questions and answers as the FAQ section below — keep them in sync.
+const FAQS: Faq[] = [
+  {
+    "q": "Do I need to play at a national or elite level to join?",
+    "a": "No. PitchFit is built around the demands of competitive cricket at every level, from junior academies to professional and national play. If you're not a cricket athlete, our general Sports Medicine and Concierge Medicine programs offer the same standard of access."
+  },
+  {
+    "q": "Does PitchFit membership replace my health insurance?",
+    "a": "No. Membership covers direct physician access and the services described above. You'll still want insurance or major medical coverage for imaging, labs, hospitalization, and specialist referrals outside the program."
+  },
+  {
+    "q": "How is this different from a standard sports physical?",
+    "a": "A standard physical checks a box once a year. PitchFit is an ongoing relationship — the same physician manages your physical, your injuries, and your return-to-play, and stays reachable in between."
+  },
+  {
+    "q": "Is membership limited?",
+    "a": "Yes — memberships are capped each year so every athlete gets real access to Dr. Parikh. Reach out to check current availability."
+  },
+  {
+    "q": "Where can I see the full program and apply?",
+    "a": "The complete PitchFit platform, membership tiers, and Dr. Parikh's full story with USA Cricket live at pitchfit.cricket/elite."
+  }
+];
+
+const jsonLd = servicePageSchema({ path: PAGE_PATH, name: "PitchFit Cricket Athlete Care", description: PAGE_DESC, specialty: "SportsMedicine", faqs: FAQS });
 
 export default function AthleteWellnessPage() {
   return (
     <div className={styles.athleteWellness}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <RevealObserver />
 
       {/* HERO */}

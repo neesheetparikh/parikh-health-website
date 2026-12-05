@@ -1,15 +1,38 @@
 import type { Metadata } from "next";
+import { pageMeta, servicePageSchema, type Faq } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { SITE, TEAM } from "@/content/site";
 import RevealObserver from "@/components/effects/RevealObserver";
 import styles from "./womens-health.module.css";
 
-export const metadata: Metadata = {
-  title: "Women's Health | ParikhHealth Sunnyvale CA",
-  description:
-    "Women's health in Sunnyvale, CA — well-woman exams, contraception, PCOS, menopause management, and pelvic floor physical therapy, integrated into every ParikhHealth primary care visit with Dr. Neesheet Parikh, DO, Dr. Robert Oh, MD, and Mansi Parikh, DPT, AP.",
-};
+const PAGE_PATH = "/services/womens-health";
+const PAGE_DESC =
+  "Women's health in Sunnyvale, CA \u2014 well-woman exams, contraception, PCOS, menopause management, and pelvic floor physical therapy, integrated into every ParikhHealth primary care visit with Dr. Neesheet Parikh, DO, Dr. Robert Oh, MD, and Mansi Parikh, DPT, AP.";
+
+export const metadata: Metadata = pageMeta(PAGE_PATH, "Women's Health Care in Sunnyvale, CA", PAGE_DESC);
+
+// Same questions and answers as the FAQ section below — keep them in sync.
+const FAQS: Faq[] = [
+  {
+    "q": "Does this replace my OB/GYN?",
+    "a": "No. This is primary-level women's health care. Complex gynecologic conditions, surgical needs, and obstetric delivery are referred to and coordinated with your OB/GYN — we stay in the loop rather than handing off and stepping away."
+  },
+  {
+    "q": "Do you handle pregnancy care?",
+    "a": "We support the periods around pregnancy — preconception counseling, early prenatal lab coordination, and postpartum mental health screening — while your OB/GYN manages prenatal care and delivery."
+  },
+  {
+    "q": "Do I need to see a specific provider for women's health concerns?",
+    "a": "No — every ParikhHealth primary care provider addresses women's health as part of your regular visit. If something needs a specialist's ongoing focus, we'll coordinate that together."
+  },
+  {
+    "q": "Is pelvic floor physical therapy only for postpartum patients?",
+    "a": "No — it also treats prolapse, incontinence, and pelvic pain unrelated to childbirth, at any age."
+  }
+];
+
+const jsonLd = servicePageSchema({ path: PAGE_PATH, name: "Women's Health", description: PAGE_DESC, specialty: "Gynecologic", faqs: FAQS });
 
 const drParikh = TEAM.find((m) => m.id === "neesheet-parikh")!;
 const drOh = TEAM.find((m) => m.id === "robert-oh")!;
@@ -18,6 +41,7 @@ const mansi = TEAM.find((m) => m.id === "mansi-parikh")!;
 export default function WomensHealthPage() {
   return (
     <div className={styles.womensHealth}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <RevealObserver />
 
       {/* HERO */}

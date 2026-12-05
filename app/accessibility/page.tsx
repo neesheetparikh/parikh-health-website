@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Accessibility",
   description: "ParikhHealth is committed to making our website accessible to all users.",
+  alternates: { canonical: "https://www.parikhhealth.com/accessibility" },
 };
 
 export default function AccessibilityPage() {

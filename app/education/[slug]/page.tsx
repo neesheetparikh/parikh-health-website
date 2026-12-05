@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Clock, User, Tag, ArrowRight } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { formatDate } from "@/lib/utils";
-import { SITE } from "@/content/site";
+import { SITE, TEAM } from "@/content/site";
 
 interface Params {
   params: Promise<{ slug: string }>;
@@ -23,11 +24,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: post.title,
     description: post.excerpt,
     authors: [{ name: post.author }],
+    alternates: { canonical: `${SITE.url}/education/${post.slug}` },
     openGraph: {
       type: "article",
       title: post.title,
       description: post.excerpt,
       publishedTime: post.publishedAt,
+      url: `${SITE.url}/education/${post.slug}`,
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -42,6 +46,8 @@ export default async function BlogPostPage({ params }: Params) {
     .filter((p) => p.slug !== slug && p.category === post.category)
     .slice(0, 2);
 
+  const authorMember = TEAM.find((m) => post.author.startsWith(m.name));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
@@ -49,14 +55,28 @@ export default async function BlogPostPage({ params }: Params) {
     description: post.excerpt,
     url: `${SITE.url}/education/${post.slug}`,
     datePublished: post.publishedAt,
-    author: {
-      "@type": "Person",
-      name: post.author,
-    },
-    publisher: {
-      "@type": "MedicalOrganization",
-      name: SITE.name,
-      url: SITE.url,
+    dateModified: post.publishedAt,
+    inLanguage: "en-US",
+    // Link the byline to the provider's profile so search engines and AI tools
+    // see the article as written by a credentialed clinician at this practice.
+    author: authorMember
+      ? {
+          "@type": "Person",
+          "@id": `${SITE.url}/providers/${authorMember.id}`,
+          name: post.author,
+          url: `${SITE.url}/providers/${authorMember.id}`,
+          jobTitle: authorMember.title,
+        }
+      : { "@type": "Person", name: post.author },
+    publisher: { "@id": `${SITE.url}/#organization` },
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+        { "@type": "ListItem", position: 2, name: "Education", item: `${SITE.url}/education` },
+        { "@type": "ListItem", position: 3, name: post.title, item: `${SITE.url}/education/${post.slug}` },
+      ],
     },
   };
 

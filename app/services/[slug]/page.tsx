@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: service.name,
     description: service.description,
+    alternates: { canonical: `${SITE.url}/services/${service.id}` },
   };
 }
 

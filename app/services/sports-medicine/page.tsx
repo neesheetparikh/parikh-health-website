@@ -1,15 +1,42 @@
 import type { Metadata } from "next";
+import { pageMeta, servicePageSchema, type Faq } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { SITE, TEAM } from "@/content/site";
 import RevealObserver from "@/components/effects/RevealObserver";
 import styles from "./sports-medicine.module.css";
 
-export const metadata: Metadata = {
-  title: "Sports Medicine | ParikhHealth Sunnyvale CA",
-  description:
-    "Non-surgical sports medicine in Sunnyvale, CA from Dr. Neesheet Parikh, DO (Head Team Physician, USA Cricket), Dr. Vatsal Gandhi, DO, and Dr. Robert Oh, MD — orthopedic injury care, concussion management, PRP injections, sports physicals, and integrated physical therapy.",
-};
+const PAGE_PATH = "/services/sports-medicine";
+const PAGE_DESC =
+  "Non-surgical sports medicine in Sunnyvale, CA from Dr. Neesheet Parikh, DO (Head Team Physician, USA Cricket), Dr. Vatsal Gandhi, DO, and Dr. Robert Oh, MD \u2014 orthopedic injury care, concussion management, PRP injections, sports physicals, and integrated physical therapy.";
+
+export const metadata: Metadata = pageMeta(PAGE_PATH, "Sports Medicine Doctor in Sunnyvale, CA", PAGE_DESC);
+
+// Same questions and answers as the FAQ section below — keep them in sync.
+const FAQS: Faq[] = [
+  {
+    "q": "Do I need a referral to be seen for sports medicine?",
+    "a": "No — you can schedule directly with our sports medicine team, whether you're an established patient or new to the practice."
+  },
+  {
+    "q": "Do you only treat competitive or elite athletes?",
+    "a": "Not at all. Most of what we see day to day is weekend athletes, people returning to exercise, and anyone dealing with a nagging overuse injury — the same clinical approach applies regardless of level."
+  },
+  {
+    "q": "What happens if I need surgery?",
+    "a": "If your case is better served by a surgical approach, we'll coordinate a referral directly with a trusted orthopedic surgeon and share your history and imaging, rather than sending you off to start over elsewhere."
+  },
+  {
+    "q": "Is PRP covered by insurance?",
+    "a": "Coverage for PRP and other regenerative treatments varies by plan and diagnosis. We'll walk through your specific situation and any out-of-pocket costs before proceeding."
+  },
+  {
+    "q": "How do concussion clearances work with my child's school or team?",
+    "a": "We follow a structured, physician-supervised return-to-learn and return-to-play protocol and provide the documentation your school or league requires at each stage."
+  }
+];
+
+const jsonLd = servicePageSchema({ path: PAGE_PATH, name: "Sports Medicine", description: PAGE_DESC, specialty: "SportsMedicine", faqs: FAQS });
 
 const drParikh = TEAM.find((m) => m.id === "neesheet-parikh")!;
 const drOh = TEAM.find((m) => m.id === "robert-oh")!;
@@ -18,6 +45,7 @@ const drGandhi = TEAM.find((m) => m.id === "vatsal-gandhi")!;
 export default function SportsMedicinePage() {
   return (
     <div className={styles.sportsMedicine}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <RevealObserver />
 
       {/* HERO */}

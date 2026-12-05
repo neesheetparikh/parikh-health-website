@@ -40,6 +40,12 @@ export const SITE = {
     linkedin: "",
   },
   rating: { score: 4.78, count: 201, source: "Google" },
+  /** Organization NPI (public NPPES record). */
+  npi: "1942734561",
+  /** Third-party listings for the practice. Search engines and AI assistants use these to confirm who we are. */
+  directoryProfiles: [
+    "https://www.tebra.com/care/practice/parikhhealth-728274",
+  ] as string[],
 };
 
 export type LabeledItem = { label: string; value: string };
@@ -55,6 +61,10 @@ export type TeamMember = {
   specialties: string[];
   acceptingNewPatients: boolean;
   bookingUrl?: string;
+  /** Individual NPI (public NPPES record). */
+  npi?: string;
+  /** Public profiles elsewhere (Doximity, Zocdoc, hospital directory…) — used as sameAs in structured data. */
+  profiles?: string[];
   /** Optional brass credential badge shown on cards and the profile header. */
   highlight?: string;
   /** Optional rich-profile fields — shown on the individual profile page when present. */
@@ -81,6 +91,12 @@ export const TEAM: TeamMember[] = [
     specialties: ["Family Medicine", "Sports Medicine", "Osteopathic Manipulative Therapy", "Concierge Medicine", "USCIS Civil Surgeon (Form I-693)"],
     acceptingNewPatients: true,
     bookingUrl: "https://www.zocdoc.com/booking-link/doctor/neesheet-parikh-do-29659",
+    npi: "1699006569",
+    profiles: [
+      "https://doximity.com/pub/neesheet-parikh-do",
+      "https://www.tebra.com/care/provider/neesheet-parikh-do-1699006569",
+      "https://provider.elcaminohealth.org/neesheet-parikh-do-1699006569-1",
+    ],
   },
   {
     id: "kinnari-shah",
@@ -102,6 +118,7 @@ export const TEAM: TeamMember[] = [
     image: "/team/robert-oh.jpg",
     specialties: ["Family Medicine", "Sports Medicine"],
     acceptingNewPatients: true,
+    profiles: ["https://www.zocdoc.com/doctor/robert-oh-md-800892"],
   },
   {
     id: "vatsal-gandhi",
@@ -112,6 +129,7 @@ export const TEAM: TeamMember[] = [
     bio: "Dr. Gandhi is a sports medicine physician board certified in family medicine, with fellowship training at the University of Pittsburgh Medical Center, where he served as assistant team physician for University of Pittsburgh football. He treats musculoskeletal injuries for athletes and active patients of every level, with a focus on non-operative care and ultrasound-guided diagnosis and treatment, and provides primary care between injuries.",
     specialties: ["Sports Medicine", "MSK Ultrasound", "Non-Operative Orthopedics", "Primary Care", "Osteopathic Medicine"],
     acceptingNewPatients: true,
+    profiles: ["https://www.zocdoc.com/doctor/vatsal-gandhi-do-1032268"],
     highlight: "Fellowship · UPMC Sports Medicine",
     facts: [
       { label: "Specialty", value: "Sports Medicine, Family Medicine" },

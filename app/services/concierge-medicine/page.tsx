@@ -1,17 +1,41 @@
 import type { Metadata } from "next";
+import { pageMeta, servicePageSchema, type Faq } from "@/lib/seo";
 import { SITE } from "@/content/site";
 import RevealObserver from "@/components/effects/RevealObserver";
 import styles from "./concierge.module.css";
 
-export const metadata: Metadata = {
-  title: "Concierge Medicine | ParikhHealth Sunnyvale CA",
-  description:
-    "ParikhHealth Concierge Medicine brings the standard of care Dr. Neesheet Parikh, DO gives elite USA Cricket athletes to your everyday health — nutrition, weight management, direct physician access, and a capped patient panel in Sunnyvale, CA.",
-};
+const PAGE_PATH = "/services/concierge-medicine";
+const PAGE_DESC =
+  "ParikhHealth Concierge Medicine brings the standard of care Dr. Neesheet Parikh, DO gives elite USA Cricket athletes to your everyday health \u2014 nutrition, weight management, direct physician access, and a capped patient panel in Sunnyvale, CA.";
+
+export const metadata: Metadata = pageMeta(PAGE_PATH, "Concierge Medicine in Sunnyvale & the Bay Area", PAGE_DESC);
+
+// Same questions and answers as the FAQ section below — keep them in sync.
+const FAQS: Faq[] = [
+  {
+    "q": "Does concierge membership replace my health insurance?",
+    "a": "No. Your membership covers the enhanced access and services described above — extended visits, direct access, nutrition and weight planning, and more. You'll still want insurance or major medical coverage for labs, imaging, specialist care, and hospitalization."
+  },
+  {
+    "q": "How is this different from just finding \"a good doctor\"?",
+    "a": "Every doctor wants to give you their full attention — but a panel of a few thousand patients makes that mathematically difficult. Concierge membership caps how many patients Dr. Parikh sees, which is what actually makes the extra time possible."
+  },
+  {
+    "q": "What happens if I need a specialist?",
+    "a": "Dr. Parikh coordinates specialist referrals directly and stays in the loop on your care, rather than handing you a name and stepping away."
+  },
+  {
+    "q": "Is membership limited?",
+    "a": "Yes — panel size is capped by design so every member actually gets the extra time. Reach out to check current availability."
+  }
+];
+
+const jsonLd = servicePageSchema({ path: PAGE_PATH, name: "Concierge Medicine", description: PAGE_DESC, specialty: "PrimaryCare", faqs: FAQS });
 
 export default function ConciergeMedicinePage() {
   return (
     <div className={styles.concierge}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <RevealObserver />
 
       {/* HERO */}

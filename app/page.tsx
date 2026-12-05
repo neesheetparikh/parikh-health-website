@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   title: "ParikhHealth | Primary Care & Sports Medicine — Sunnyvale, CA",
   description:
     "ParikhHealth in Sunnyvale, CA offers exceptional primary care, sports medicine, physical therapy, and concierge medicine. Accepting new patients — book online today.",
+  alternates: { canonical: SITE.url },
+  openGraph: { url: SITE.url },
 };
 
 // Clinic structured data lives in app/layout.tsx (one entity for the whole site).

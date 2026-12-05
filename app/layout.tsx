@@ -30,7 +30,6 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: `${SITE.name} | Primary Care & Sports Medicine`,
     description: SITE.description,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
@@ -42,7 +41,6 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true },
   },
-  alternates: { canonical: SITE.url },
   verification: {
     google: "rjeDhH-2YElIeKbF-QumQFCG8KcEPmgdKlQQWifCSJg",
   },
@@ -55,8 +53,12 @@ const organizationSchema = {
   "@id": `${SITE.url}/#organization`,
   name: SITE.name,
   url: SITE.url,
-  logo: `${SITE.url}/og-image.jpg`,
-  image: `${SITE.url}/og-image.jpg`,
+  logo: `${SITE.url}/logo.png`,
+  image: `${SITE.url}/opengraph-image`,
+  legalName: "ParikhHealth, Inc.",
+  // Public NPPES organization NPI — lets search engines and AI tools tie directory listings to this practice.
+  identifier: [{ "@type": "PropertyValue", propertyID: "NPI", value: SITE.npi }],
+  founder: { "@id": `${SITE.url}/providers/neesheet-parikh` },
   description: SITE.description,
   telephone: `+1-${SITE.phone.appointments}`,
   email: SITE.email,
@@ -112,15 +114,26 @@ const organizationSchema = {
   hasMap: SITE.address.mapsUrl,
   sameAs: [
     SITE.social.google,
-    SITE.booking.zocdocUrl,
+    "https://www.zocdoc.com/practice/parikhhealth-13809",
     SITE.social.linkedin,
     SITE.social.facebook,
     SITE.social.instagram,
+    ...SITE.directoryProfiles,
   ].filter(Boolean),
   priceRange: "$$",
   currenciesAccepted: "USD",
   paymentAccepted: "Cash, Credit Card, Insurance",
   isAcceptingNewPatients: true,
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.name,
+  publisher: { "@id": `${SITE.url}/#organization` },
+  inLanguage: "en-US",
 };
 
 const physicianSchemas = TEAM.filter((m) =>
@@ -139,6 +152,9 @@ const physicianSchemas = TEAM.filter((m) =>
     ? {}
     : { medicalSpecialty: ["PrimaryCare", "Musculoskeletal"] }),
   knowsAbout: provider.specialties,
+  ...(provider.npi ? { identifier: { "@type": "PropertyValue", propertyID: "NPI", value: provider.npi } } : {}),
+  ...(provider.profiles?.length ? { sameAs: provider.profiles } : {}),
+  ...(provider.highlight ? { award: provider.highlight } : {}),
   worksFor: { "@id": `${SITE.url}/#organization` },
   workLocation: {
     "@type": "MedicalClinic",
@@ -166,6 +182,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
         {physicianSchemas.map((schema, i) => (
           <script

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const condition = CONDITIONS.find((c) => c.id === slug);
   if (!condition) return {};
   return {
-    title: `${condition.name} | ParikhHealth Sunnyvale`,
+    title: /sunnyvale/i.test(condition.name) ? condition.name : `${condition.name} in Sunnyvale, CA`,
     description: condition.shortDesc + ` ParikhHealth serves patients in Sunnyvale, Santa Clara, and the Bay Area.`,
     keywords: condition.keywords,
     alternates: { canonical: `${SITE.url}/conditions/${condition.id}` },
