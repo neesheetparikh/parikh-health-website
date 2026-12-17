@@ -5,6 +5,9 @@ import styles from "./Footer.module.css";
 const SERVICES_LINKS = [
   { label: "Primary Care", href: "/services/primary-care" },
   { label: "Sports Medicine", href: "/services/sports-medicine" },
+  { label: "Shockwave Therapy", href: "/services/shockwave-therapy" },
+  { label: "Diagnostic Ultrasound", href: "/services/ultrasound" },
+  { label: "In-Office X-Ray", href: "/services/x-ray" },
   { label: "Physical Therapy", href: "/services/physical-therapy" },
   { label: "Concierge Medicine", href: "/services/concierge-medicine" },
   { label: "Immigration Exams (I-693)", href: "/services/immigration-medical-exams" },
